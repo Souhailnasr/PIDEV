@@ -1,0 +1,3 @@
+# Copie ce fichier en "stripe.properties" et renseigne ta cle de TEST (sk_test_...)
+# stripe.properties est gitignore - ne jamais committer la cle.
+stripe.secret.key=

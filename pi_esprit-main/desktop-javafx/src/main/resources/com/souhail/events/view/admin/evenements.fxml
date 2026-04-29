@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1200" prefHeight="820" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.admin.AdminEvenementsController">
+    <left>
+        <VBox styleClass="sidebar" spacing="6" prefWidth="220">
+            <padding><Insets top="18" right="12" bottom="18" left="12"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="sidebar-brand"/>
+            <Region prefHeight="14"/>
+            <Button text="Tableau de bord" onAction="#goDashboard" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Clients" onAction="#goClients" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Evenements" onAction="#goEvenements" styleClass="sidebar-btn,active" maxWidth="Infinity"/>
+            <Button text="Reservations" onAction="#goReservations" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="sidebar-logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Evenements" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nouveau" onAction="#onNew" styleClass="primary-btn"/>
+            </HBox>
+
+            <TableView fx:id="table" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colTitre" text="Titre" prefWidth="240"/>
+                    <TableColumn fx:id="colLieu" text="Lieu" prefWidth="200"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="160"/>
+                    <TableColumn fx:id="colPrix" text="Prix" prefWidth="100"/>
+                    <TableColumn fx:id="colCapacite" text="Capacite" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <VBox styleClass="form-card" spacing="10">
+                <Label text="Details de l'evenement" styleClass="form-title"/>
+                <GridPane hgap="10" vgap="8">
+                    <Label text="Titre" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="titreField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="260"/>
+                    <Label text="Lieu" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="lieuField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="260"/>
+
+                    <Label text="Date" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <DatePicker fx:id="dateField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Heure (HH:mm)" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="heureField" GridPane.columnIndex="3" GridPane.rowIndex="1" promptText="20:00"/>
+
+                    <Label text="Prix (EUR)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="prixField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Capacite" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <TextField fx:id="capaciteField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                    <Label text="Image" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3">
+                        <TextField fx:id="imagePathField" HBox.hgrow="ALWAYS" editable="false"/>
+                        <Button text="Parcourir" onAction="#onPickImage" styleClass="secondary-btn"/>
+                    </HBox>
+
+                    <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextArea fx:id="descField" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="3"
+                              prefRowCount="3"/>
+                </GridPane>
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+                <HBox spacing="8">
+                    <Button text="Enregistrer" onAction="#onSave" styleClass="primary-btn"/>
+                    <Button text="Supprimer" onAction="#onDelete" styleClass="danger-btn"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

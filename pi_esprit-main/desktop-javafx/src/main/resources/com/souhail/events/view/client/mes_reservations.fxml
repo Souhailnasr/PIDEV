@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1100" prefHeight="700" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.client.ClientMesReservationsController">
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="navbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Accueil" onAction="#goHome" styleClass="navbar-btn"/>
+            <Button text="Mes reservations" onAction="#goMesResas" styleClass="navbar-btn,active"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Mes reservations" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Voir QR" onAction="#onShowQr" styleClass="secondary-btn"/>
+                <Button text="Telecharger billet PDF" onAction="#onDownloadPdf" styleClass="primary-btn"/>
+                <Button text="Annuler" onAction="#onCancel" styleClass="warn-btn"/>
+            </HBox>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colEvent" text="Evenement" prefWidth="280"/>
+                    <TableColumn fx:id="colDateEvent" text="Date" prefWidth="180"/>
+                    <TableColumn fx:id="colPlaces" text="Places" prefWidth="100"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

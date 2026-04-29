@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mot de passe{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:440px">
+    <div class="card shadow-sm border-0 mt-5">
+        <div class="card-body p-4">
+            <h2 class="text-center mb-4">Nouveau mot de passe</h2>
+
+            {{ form_start(resetForm) }}
+            <div class="mb-3">
+                {{ form_label(resetForm.plainPassword.first, 'Nouveau mot de passe', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(resetForm.plainPassword.first, {attr: {class: 'form-control'}}) }}
+                <div class="form-text">Min 8 caracteres, 1 majuscule, 1 chiffre.</div>
+                {% if form_errors(resetForm.plainPassword.first) %}
+                    <div class="text-danger small mt-1">{{ form_errors(resetForm.plainPassword.first) }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                {{ form_label(resetForm.plainPassword.second, 'Confirmation', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(resetForm.plainPassword.second, {attr: {class: 'form-control'}}) }}
+            </div>
+            {% if form_errors(resetForm.plainPassword) %}
+                <div class="alert alert-danger small">{{ form_errors(resetForm.plainPassword) }}</div>
+            {% endif %}
+            <button class="btn btn-primary w-100">Changer mon mot de passe</button>
+            {{ form_end(resetForm) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

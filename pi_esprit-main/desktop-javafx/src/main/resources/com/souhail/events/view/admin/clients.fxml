@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1200" prefHeight="780" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.admin.AdminClientsController">
+    <left>
+        <VBox styleClass="sidebar" spacing="6" prefWidth="220">
+            <padding><Insets top="18" right="12" bottom="18" left="12"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="sidebar-brand"/>
+            <Region prefHeight="14"/>
+            <Button text="Tableau de bord" onAction="#goDashboard" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Clients" onAction="#goClients" styleClass="sidebar-btn,active" maxWidth="Infinity"/>
+            <Button text="Evenements" onAction="#goEvenements" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Reservations" onAction="#goReservations" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="sidebar-logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="Clients" styleClass="page-title"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher nom ou email" prefWidth="320"/>
+                <Button text="Rechercher" onAction="#onSearch" styleClass="secondary-btn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nouveau" onAction="#onNew" styleClass="primary-btn"/>
+            </HBox>
+
+            <TableView fx:id="table" prefHeight="340">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colNom" text="Nom" prefWidth="200"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="260"/>
+                    <TableColumn fx:id="colTel" text="Telephone" prefWidth="160"/>
+                    <TableColumn fx:id="colDate" text="Inscrit le" prefWidth="140"/>
+                </columns>
+            </TableView>
+
+            <VBox styleClass="form-card" spacing="10">
+                <Label text="Details du client" styleClass="form-title"/>
+                <GridPane hgap="10" vgap="8">
+                    <Label text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="260"/>
+                    <Label text="Email" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="260"/>
+                    <Label text="Telephone" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="telField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Mot de passe" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <PasswordField fx:id="passwordField" GridPane.columnIndex="3" GridPane.rowIndex="1"
+                                   promptText="Laisser vide pour ne pas changer"/>
+                </GridPane>
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+                <HBox spacing="8">
+                    <Button text="Enregistrer" onAction="#onSave" styleClass="primary-btn"/>
+                    <Button text="Supprimer" onAction="#onDelete" styleClass="danger-btn"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

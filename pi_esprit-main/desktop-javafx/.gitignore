@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.class
+*.log
+
+# Credentials - jamais committer
+src/main/resources/db.properties
+src/main/resources/stripe.properties
+.env
+
+# OS
+Thumbs.db
+.DS_Store

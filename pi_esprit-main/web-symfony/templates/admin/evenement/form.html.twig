@@ -1,0 +1,25 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Admin - Evenement{% endblock %}
+
+{% block admin_body %}
+<h1 class="mb-4">{{ editing ? 'Editer' : 'Nouveau' }} evenement</h1>
+
+<div class="card shadow-sm border-0"><div class="card-body p-4" style="max-width:720px">
+    {{ form_start(form, {attr:{enctype:'multipart/form-data'}}) }}
+    <div class="row g-3">
+        <div class="col-md-8">{{ form_label(form.titre) }} {{ form_widget(form.titre) }} {{ form_errors(form.titre) }}</div>
+        <div class="col-md-4">{{ form_label(form.prix) }} {{ form_widget(form.prix) }} {{ form_errors(form.prix) }}</div>
+        <div class="col-md-8">{{ form_label(form.lieu) }} {{ form_widget(form.lieu) }} {{ form_errors(form.lieu) }}</div>
+        <div class="col-md-4">{{ form_label(form.capacite) }} {{ form_widget(form.capacite) }} {{ form_errors(form.capacite) }}</div>
+        <div class="col-md-6">{{ form_label(form.dateEvent) }} {{ form_widget(form.dateEvent) }} {{ form_errors(form.dateEvent) }}</div>
+        <div class="col-md-6">{{ form_label(form.imageFile) }} {{ form_widget(form.imageFile) }} {{ form_errors(form.imageFile) }}</div>
+        <div class="col-12">{{ form_label(form.description) }} {{ form_widget(form.description) }}</div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        <a href="{{ path('admin_evenements') }}" class="btn btn-outline-secondary">Annuler</a>
+        <button class="btn btn-primary ms-auto">Enregistrer</button>
+    </div>
+    {{ form_end(form) }}
+</div></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Java / Maven
+**/target/
+*.class
+*.log
+
+# PHP / Symfony
+**/vendor/
+**/var/
+**/.env.local
+**/.env.*.local
+**/public/bundles/
+**/public/assets/
+**/assets/vendor/
+
+# Uploads (contenu utilisateur, pas dans le repo)
+**/public/uploads/events/*
+!**/public/uploads/events/.gitkeep
+
+# Secrets — JAMAIS committer
+**/db.properties
+**/stripe.properties
+# NOTE: web-symfony/.env est committe (valeurs par defaut sans secret).
+# Les vrais secrets vont dans .env.local (deja exclus ci-dessus).

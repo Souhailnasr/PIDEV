@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reserver - {{ event.titre }}{% endblock %}
+
+{% block body %}
+<div class="container py-4" style="max-width:640px">
+    <h1 class="mb-3">Confirmer ma reservation</h1>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <dl class="row mb-4">
+                <dt class="col-sm-4">Evenement</dt><dd class="col-sm-8"><strong>{{ event.titre }}</strong></dd>
+                <dt class="col-sm-4">Lieu</dt><dd class="col-sm-8">{{ event.lieu }}</dd>
+                <dt class="col-sm-4">Date</dt><dd class="col-sm-8">{{ event.dateEvent|date('d/m/Y H:i') }}</dd>
+                <dt class="col-sm-4">Prix unitaire</dt><dd class="col-sm-8">{{ event.prix }} EUR</dd>
+                <dt class="col-sm-4">Disponibilite</dt><dd class="col-sm-8">{{ event.placesRestantes }} places restantes</dd>
+            </dl>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Nombre de places</label>
+                    <input type="number" name="nb_places" id="nb_places" value="1" min="1" max="{{ event.placesRestantes }}" class="form-control" required>
+                </div>
+                <div class="alert alert-light border">
+                    <strong>Total :</strong> <span id="total" class="text-success fs-5">{{ event.prix }} EUR</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_evenement_detail', {id: event.id}) }}" class="btn btn-outline-secondary">Annuler</a>
+                    <button class="btn btn-primary ms-auto"><i class="bi bi-credit-card"></i> Payer et reserver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    const unitPrice = {{ event.prix }};
+    document.getElementById('nb_places').addEventListener('input', function() {
+        const n = parseInt(this.value) || 0;
+        document.getElementById('total').textContent = (n * unitPrice).toFixed(2) + ' EUR';
+    });
+</script>
+{% endblock %}

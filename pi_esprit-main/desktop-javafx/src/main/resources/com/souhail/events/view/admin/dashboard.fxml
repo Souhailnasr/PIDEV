@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
+
+<BorderPane prefWidth="1200" prefHeight="780" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.admin.AdminDashboardController">
+    <left>
+        <VBox styleClass="sidebar" spacing="6" prefWidth="220">
+            <padding><Insets top="18" right="12" bottom="18" left="12"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="sidebar-brand"/>
+            <Label fx:id="welcomeLabel" styleClass="sidebar-welcome"/>
+            <Region prefHeight="14"/>
+            <Button text="Tableau de bord" onAction="#goDashboard" styleClass="sidebar-btn,active" maxWidth="Infinity"/>
+            <Button text="Clients" onAction="#goClients" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Evenements" onAction="#goEvenements" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Reservations" onAction="#goReservations" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="sidebar-logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="18" styleClass="content">
+                <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+                <Label text="Tableau de bord" styleClass="page-title"/>
+
+                <GridPane hgap="16" vgap="16">
+                    <VBox styleClass="kpi-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Clients" styleClass="kpi-label"/>
+                        <Label fx:id="nbClientsLabel" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Evenements" styleClass="kpi-label"/>
+                        <Label fx:id="nbEvenementsLabel" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="Reservations" styleClass="kpi-label"/>
+                        <Label fx:id="nbReservationsLabel" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                        <Label text="CA total" styleClass="kpi-label"/>
+                        <Label fx:id="caLabel" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                </GridPane>
+
+                <HBox spacing="16">
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
+                        <Label text="Reservations par mois (12 derniers mois)" styleClass="chart-title"/>
+                        <LineChart fx:id="lineChart" prefHeight="260" legendVisible="false">
+                            <xAxis><CategoryAxis label="Mois"/></xAxis>
+                            <yAxis><NumberAxis label="Nb reservations"/></yAxis>
+                        </LineChart>
+                    </VBox>
+                    <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
+                        <Label text="Repartition des statuts" styleClass="chart-title"/>
+                        <PieChart fx:id="pieChart" prefHeight="260"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="chart-card">
+                    <Label text="Top 5 evenements" styleClass="chart-title"/>
+                    <BarChart fx:id="barChart" prefHeight="280" legendVisible="false">
+                        <xAxis><CategoryAxis label="Evenement"/></xAxis>
+                        <yAxis><NumberAxis label="Places"/></yAxis>
+                    </BarChart>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

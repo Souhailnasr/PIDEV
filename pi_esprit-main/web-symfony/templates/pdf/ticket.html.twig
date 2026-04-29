@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; margin: 40px; color:#263238; }
+        .title { text-align:center; font-size: 28px; color:#2196F3; font-weight:bold; }
+        .sub { text-align:center; color:#666; margin-bottom: 20px; }
+        table { width:100%; border-collapse: collapse; margin: 20px 0; }
+        td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+        td.lbl { background:#F5F5F5; font-weight:bold; width:35%; }
+        .qr { text-align:center; margin-top: 20px; }
+        .note { text-align:center; font-size: 11px; color:#999; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="title">SOUHAIL EVENTS</div>
+    <div class="sub">BILLET DE RESERVATION</div>
+
+    <table>
+        <tr><td class="lbl">Reservation #</td><td>{{ reservation.id }}</td></tr>
+        <tr><td class="lbl">Evenement</td><td>{{ reservation.evenement.titre }}</td></tr>
+        <tr><td class="lbl">Lieu</td><td>{{ reservation.evenement.lieu }}</td></tr>
+        <tr><td class="lbl">Date</td><td>{{ reservation.evenement.dateEvent|date('d/m/Y H:i') }}</td></tr>
+        <tr><td class="lbl">Client</td><td>{{ reservation.user.nom }} ({{ reservation.user.email }})</td></tr>
+        <tr><td class="lbl">Nombre de places</td><td>{{ reservation.nbPlaces }}</td></tr>
+        <tr><td class="lbl">Statut</td><td>{{ reservation.statut }}</td></tr>
+        <tr><td class="lbl">Total</td><td>{{ reservation.montantTotal|number_format(2, '.', ' ') }} EUR</td></tr>
+    </table>
+
+    <div class="qr"><img src="{{ qr_base64 }}" width="180" height="180" alt="QR"></div>
+    <div class="note">Presentez ce QR code a l'entree de l'evenement.</div>
+</body>
+</html>

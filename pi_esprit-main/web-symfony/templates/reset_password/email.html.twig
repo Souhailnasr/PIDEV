@@ -1,0 +1,10 @@
+<h2>Reinitialisation de mot de passe</h2>
+
+<p>Bonjour,</p>
+<p>Pour reinitialiser ton mot de passe sur Souhail Events, clique sur le lien ci-dessous. Il expire dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.</p>
+
+<p><a href="{{ url('app_reset_password', {token: resetToken.token}) }}">Choisir un nouveau mot de passe</a></p>
+
+<p>Si tu n'es pas a l'origine de cette demande, ignore cet email.</p>
+
+<p style="color:#888; font-size:12px">Souhail Events</p>

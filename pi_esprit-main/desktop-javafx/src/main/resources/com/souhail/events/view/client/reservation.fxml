@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="900" prefHeight="600" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.client.ClientReservationController">
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="navbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Accueil" onAction="#goHome" styleClass="navbar-btn"/>
+            <Button text="Mes reservations" onAction="#goMesResas" styleClass="navbar-btn"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="16" styleClass="content" maxWidth="600">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            <Label text="Confirmer ma reservation" styleClass="page-title"/>
+
+            <VBox styleClass="form-card" spacing="8">
+                <GridPane hgap="12" vgap="6">
+                    <Label text="Evenement :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="titreLabel" styleClass="value-strong" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Lieu :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lieuLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Date :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="dateLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Prix unitaire :" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label fx:id="prixLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Disponibilite :" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <Label fx:id="placesLabel" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                </GridPane>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Nombre de places :"/>
+                <TextField fx:id="nbPlacesField" prefWidth="80"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Total : "/>
+                <Label fx:id="totalLabel" styleClass="total-value"/>
+            </HBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Annuler" onAction="#onCancel" styleClass="secondary-btn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Payer et reserver" onAction="#onConfirmer" styleClass="primary-btn"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

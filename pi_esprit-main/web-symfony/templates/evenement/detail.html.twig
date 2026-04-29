@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.titre }} - Souhail Events{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <a href="{{ path('app_evenements_list') }}" class="text-muted small"><i class="bi bi-arrow-left"></i> Retour</a>
+    <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="bg-primary-subtle rounded d-flex align-items-center justify-content-center" style="height:280px">
+                        <i class="bi bi-calendar-event display-1 text-primary"></i>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h1 class="mb-2">{{ event.titre }}</h1>
+                    <p class="text-muted mb-3"><i class="bi bi-geo-alt"></i> {{ event.lieu }}</p>
+                    <p><i class="bi bi-calendar"></i> <strong>{{ event.dateEvent|date('l d F Y, H:i') }}</strong></p>
+                    <p>{{ event.description }}</p>
+                    <hr>
+                    <p class="fs-4"><span class="badge bg-primary">{{ event.prix }} EUR / place</span></p>
+                    <p class="text-muted">{{ event.placesRestantes }} places disponibles sur {{ event.capacite }}</p>
+                    {% if event.placesRestantes > 0 %}
+                        {% if is_granted('ROLE_USER') %}
+                            <a href="{{ path('app_reservation_new', {id: event.id}) }}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-ticket"></i> Reserver
+                            </a>
+                        {% else %}
+                            <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg">Se connecter pour reserver</a>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-warning">Complet</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

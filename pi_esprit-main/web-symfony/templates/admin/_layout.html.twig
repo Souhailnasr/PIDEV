@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-md-2 sidebar py-3">
+            <h6 class="text-uppercase small text-muted px-2 mb-3">Administration</h6>
+            <a href="{{ path('admin_dashboard') }}" class="{{ app.request.attributes.get('_route') == 'admin_dashboard' ? 'active' : '' }}"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
+            <a href="{{ path('admin_clients') }}" class="{{ app.request.attributes.get('_route') starts with 'admin_client' ? 'active' : '' }}"><i class="bi bi-people"></i> Clients</a>
+            <a href="{{ path('admin_evenements') }}" class="{{ app.request.attributes.get('_route') starts with 'admin_evenement' ? 'active' : '' }}"><i class="bi bi-calendar-event"></i> Evenements</a>
+            <a href="{{ path('admin_reservations') }}" class="{{ app.request.attributes.get('_route') starts with 'admin_reservation' ? 'active' : '' }}"><i class="bi bi-ticket-perforated"></i> Reservations</a>
+        </aside>
+        <main class="col-md-10 py-4">
+            {% block admin_body %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}

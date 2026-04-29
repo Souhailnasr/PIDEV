@@ -1,0 +1,51 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Admin - Reservations{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="mb-0">Reservations</h1>
+    <div class="d-flex gap-2">
+        <form class="d-flex gap-2">
+            <select name="statut" class="form-select" onchange="this.form.submit()">
+                {% for s in ['TOUS','EN_ATTENTE','PAYEE','ANNULEE'] %}
+                    <option value="{{ s }}" {{ statut == s ? 'selected' : '' }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </form>
+        <a href="{{ path('admin_reservations_pdf', {statut: statut}) }}" class="btn btn-outline-primary"><i class="bi bi-file-earmark-pdf"></i> Export PDF</a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0"><div class="card-body p-0">
+<table class="table table-hover mb-0">
+    <thead><tr><th>ID</th><th>Client</th><th>Email</th><th>Evenement</th><th>Date event</th><th>Places</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+        {% set badge = {'PAYEE':'success','EN_ATTENTE':'warning','ANNULEE':'danger'}[r.statut] %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.user.nom }}</td>
+            <td>{{ r.user.email }}</td>
+            <td>{{ r.evenement.titre }}</td>
+            <td>{{ r.evenement.dateEvent|date('d/m/Y H:i') }}</td>
+            <td>{{ r.nbPlaces }}</td>
+            <td><span class="badge bg-{{ badge }} status-badge">{{ r.statut }}</span></td>
+            <td class="text-end">
+                {% if r.statut != 'ANNULEE' %}
+                <form class="d-inline" method="post" action="{{ path('admin_reservation_cancel', {id: r.id}) }}" onsubmit="return confirm('Annuler ?')">
+                    <button class="btn btn-sm btn-outline-warning"><i class="bi bi-x-circle"></i></button>
+                </form>
+                {% endif %}
+                <form class="d-inline" method="post" action="{{ path('admin_reservation_delete', {id: r.id}) }}" onsubmit="return confirm('Supprimer definitivement ?')">
+                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-3">Aucune reservation</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div></div>
+{% endblock %}

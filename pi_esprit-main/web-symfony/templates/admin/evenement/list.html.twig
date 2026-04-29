@@ -1,0 +1,37 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Admin - Evenements{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Evenements</h1>
+    <a href="{{ path('admin_evenement_new') }}" class="btn btn-primary"><i class="bi bi-plus"></i> Nouveau</a>
+</div>
+
+<div class="card shadow-sm border-0"><div class="card-body p-0">
+<table class="table table-hover mb-0">
+    <thead><tr><th>ID</th><th>Titre</th><th>Lieu</th><th>Date</th><th>Prix</th><th>Capacite</th><th>Restantes</th><th></th></tr></thead>
+    <tbody>
+    {% for e in events %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.titre }}</td>
+            <td>{{ e.lieu }}</td>
+            <td>{{ e.dateEvent|date('d/m/Y H:i') }}</td>
+            <td>{{ e.prix }} EUR</td>
+            <td>{{ e.capacite }}</td>
+            <td>{{ e.placesRestantes }}</td>
+            <td class="text-end">
+                <a href="{{ path('admin_evenement_edit', {id: e.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                <form class="d-inline" method="post" action="{{ path('admin_evenement_delete', {id: e.id}) }}" onsubmit="return confirm('Supprimer ?')">
+                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-3">Aucun evenement</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div></div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublie{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:440px">
+    <div class="card shadow-sm border-0 mt-5">
+        <div class="card-body p-4">
+            <h2 class="text-center mb-1">Mot de passe oublie</h2>
+            <p class="text-muted text-center small mb-4">Saisis ton email, on t'envoie un lien.</p>
+
+            {% for flash_error in app.flashes('reset_password_error') %}
+                <div class="alert alert-danger small">{{ flash_error }}</div>
+            {% endfor %}
+
+            {{ form_start(requestForm) }}
+            <div class="mb-3">
+                {{ form_label(requestForm.email, 'Email', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(requestForm.email, {attr: {class: 'form-control', autofocus: true}}) }}
+            </div>
+            <button class="btn btn-primary w-100">Envoyer le lien</button>
+            {{ form_end(requestForm) }}
+
+            <p class="text-center small mt-3"><a href="{{ path('app_login') }}">Retour a la connexion</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1100" prefHeight="700" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.client.ClientHomeController">
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="navbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Accueil" onAction="#goHome" styleClass="navbar-btn,active"/>
+            <Button text="Mes reservations" onAction="#goMesResas" styleClass="navbar-btn"/>
+            <Label fx:id="welcomeLabel" styleClass="navbar-user"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <Label text="Evenements a venir" styleClass="page-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Rechercher par titre ou lieu" prefWidth="380"/>
+                <Button text="Rechercher" onAction="#onSearch" styleClass="secondary-btn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Reserver" onAction="#onReserver" styleClass="primary-btn"/>
+            </HBox>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colTitre" text="Titre" prefWidth="240"/>
+                    <TableColumn fx:id="colLieu" text="Lieu" prefWidth="200"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="160"/>
+                    <TableColumn fx:id="colPrix" text="Prix" prefWidth="100"/>
+                    <TableColumn fx:id="colPlaces" text="Places restantes" prefWidth="130"/>
+                </columns>
+            </TableView>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

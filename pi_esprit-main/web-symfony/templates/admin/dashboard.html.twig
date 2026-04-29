@@ -1,0 +1,78 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block title %}Admin - Dashboard{% endblock %}
+
+{% block admin_body %}
+<h1 class="mb-4">Tableau de bord</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card kpi-card"><div class="card-body">
+        <div class="text-muted small">Clients</div>
+        <div class="kpi-value">{{ nb_clients }}</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card kpi-card"><div class="card-body">
+        <div class="text-muted small">Evenements</div>
+        <div class="kpi-value">{{ nb_events }}</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card kpi-card"><div class="card-body">
+        <div class="text-muted small">Reservations</div>
+        <div class="kpi-value">{{ nb_reservations }}</div>
+    </div></div></div>
+    <div class="col-md-3"><div class="card kpi-card"><div class="card-body">
+        <div class="text-muted small">CA total</div>
+        <div class="kpi-value">{{ ca|number_format(2, '.', ' ') }} EUR</div>
+    </div></div></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8"><div class="card shadow-sm border-0"><div class="card-body">
+        <h5>Reservations par mois (12 derniers mois)</h5>
+        <canvas id="chartMois" height="80"></canvas>
+    </div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm border-0"><div class="card-body">
+        <h5>Repartition des statuts</h5>
+        <canvas id="chartStatuts"></canvas>
+    </div></div></div>
+</div>
+
+<div class="card shadow-sm border-0 mt-3"><div class="card-body">
+    <h5>Top 5 evenements</h5>
+    <canvas id="chartTop5" height="60"></canvas>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const parMois = {{ par_mois|json_encode|raw }};
+    const top5    = {{ top5|json_encode|raw }};
+    const statuts = {{ statuts|json_encode|raw }};
+
+    new Chart(document.getElementById('chartMois'), {
+        type: 'line',
+        data: {
+            labels: parMois.map(r => r.mois),
+            datasets: [{ label: 'Reservations', data: parMois.map(r => r.nb),
+                         borderColor: '#2196F3', backgroundColor: 'rgba(33,150,243,.1)', fill: true, tension: .3 }]
+        },
+        options: { responsive:true, plugins:{ legend:{display:false} } }
+    });
+
+    new Chart(document.getElementById('chartStatuts'), {
+        type: 'doughnut',
+        data: {
+            labels: statuts.map(r => r.statut),
+            datasets: [{ data: statuts.map(r => r.nb),
+                         backgroundColor: ['#FB8C00', '#2E7D32', '#C62828'] }]
+        }
+    });
+
+    new Chart(document.getElementById('chartTop5'), {
+        type: 'bar',
+        data: {
+            labels: top5.map(r => r.titre),
+            datasets: [{ label: 'Places reservees', data: top5.map(r => r.nb),
+                         backgroundColor: '#2196F3' }]
+        },
+        options: { plugins:{ legend:{display:false} } }
+    });
+</script>
+{% endblock %}

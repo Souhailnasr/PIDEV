@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1200" prefHeight="780" stylesheets="@/css/style.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.souhail.events.controller.admin.AdminReservationsController">
+    <left>
+        <VBox styleClass="sidebar" spacing="6" prefWidth="220">
+            <padding><Insets top="18" right="12" bottom="18" left="12"/></padding>
+            <Label text="SOUHAIL EVENTS" styleClass="sidebar-brand"/>
+            <Region prefHeight="14"/>
+            <Button text="Tableau de bord" onAction="#goDashboard" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Clients" onAction="#goClients" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Evenements" onAction="#goEvenements" styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="Reservations" onAction="#goReservations" styleClass="sidebar-btn,active" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Deconnexion" onAction="#logout" styleClass="sidebar-logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Reservations" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Filtre :"/>
+                <ComboBox fx:id="filterStatut" onAction="#onFilter"/>
+                <Button text="Exporter PDF" onAction="#onExportPdf" styleClass="secondary-btn"/>
+                <Button text="Annuler" onAction="#onCancel" styleClass="warn-btn"/>
+                <Button text="Supprimer" onAction="#onDelete" styleClass="danger-btn"/>
+            </HBox>
+
+            <TableView fx:id="table" prefHeight="520">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colClient" text="Client" prefWidth="180"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="220"/>
+                    <TableColumn fx:id="colEvent" text="Evenement" prefWidth="220"/>
+                    <TableColumn fx:id="colDateEvent" text="Date event" prefWidth="160"/>
+                    <TableColumn fx:id="colPlaces" text="Places" prefWidth="80"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

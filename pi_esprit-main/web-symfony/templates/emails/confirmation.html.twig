@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; color:#263238;">
+    <div style="max-width:600px; margin:auto; border:1px solid #eee; border-radius:8px; overflow:hidden;">
+        <div style="background:#2196F3; color:white; padding:20px; text-align:center;">
+            <h1 style="margin:0">Reservation confirmee</h1>
+        </div>
+        <div style="padding:20px;">
+            <p>Bonjour {{ reservation.user.nom }},</p>
+            <p>Ton paiement pour <strong>{{ reservation.evenement.titre }}</strong> a bien ete recu.</p>
+            <ul>
+                <li><strong>Lieu :</strong> {{ reservation.evenement.lieu }}</li>
+                <li><strong>Date :</strong> {{ reservation.evenement.dateEvent|date('d/m/Y H:i') }}</li>
+                <li><strong>Places :</strong> {{ reservation.nbPlaces }}</li>
+                <li><strong>Total paye :</strong> {{ reservation.montantTotal|number_format(2, '.', ' ') }} EUR</li>
+            </ul>
+            <p>Ton billet PDF est en piece jointe, et voici ton QR code :</p>
+            <p style="text-align:center"><img src="{{ qr_base64 }}" width="180" height="180" alt="QR"></p>
+            <p style="color:#666; font-size:12px">Presente ce billet (PDF ou QR) a l'entree.</p>
+        </div>
+    </div>
+</body>
+</html>

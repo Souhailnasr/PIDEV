@@ -1,0 +1,10 @@
+# Copie ce fichier en "db.properties" (meme dossier) et remplis les valeurs.
+# db.properties est gitignore - ne jamais commiter les credentials.
+
+db.url=jdbc:mysql://localhost:3306/souhail_events?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+db.user=root
+db.password=
+
+# Partage avec Symfony - memes valeurs dans .env.local (BILLET_SECRET / BILLET_BASE_URL)
+billet.secret=souhail_billet_shared_secret_2026
+billet.base.url=http://127.0.0.1:8000
